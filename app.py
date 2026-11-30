@@ -22,6 +22,12 @@ RANKING_FILE = os.path.join(BASE_DIR, "models", "a4_3_final_ranking_demo.csv")
 PERSONALITY_MODEL_FILE = os.path.join(
     BASE_DIR, "models", "final_personality_genome_model.pkl"
 )
+# Public GitHub Release asset used by Streamlit Community Cloud when the
+# large model file is not present in the repository checkout.
+PERSONALITY_MODEL_URL = os.environ.get(
+    "PERSONALITY_MODEL_URL",
+    "https://github.com/JaiGanesh5123/Explainable-Personality-Aware-Movie-Recommender/releases/download/v1.0.0/final_personality_genome_model.pkl",
+)
 PCA_FEATURE_FILE = os.path.join(
     BASE_DIR, "models", "movie_genome_pca_features.csv"
 )
@@ -147,6 +153,67 @@ def load_pca_features():
 
 @st.cache_resource
 def load_personality_model():
+    """Load the model locally, or fetch the public GitHub Release asset.
+
+    The model is intentionally kept out of normal Git history because it is
+    approximately 299 MB, above GitHub's regular per-file limit. Local runs
+    continue to use the model in the project's models/ directory.
+    """
+    os.makedirs(os.path.dirname(PERSONALITY_MODEL_FILE), exist_ok=True)
+
+    if not os.path.isfile(PERSONALITY_MODEL_FILE):
+        temp_model_file = PERSONALITY_MODEL_FILE + ".download"
+
+        try:
+            with st.spinner("Downloading the trained personality model (first launch only)..."):
+                with requests.get(
+                    PERSONALITY_MODEL_URL,
+                    stream=True,
+                    allow_redirects=True,
+                    timeout=(30, 300),
+                    headers={"User-Agent": "CinePersona-Streamlit-App/1.0"},
+                ) as response:
+                    response.raise_for_status()
+
+                    content_length = response.headers.get("Content-Length")
+                    total_bytes = int(content_length) if content_length and content_length.isdigit() else None
+                    downloaded_bytes = 0
+                    progress = st.progress(0.0, text="Downloading trained model...")
+
+                    with open(temp_model_file, "wb") as model_file:
+                        for chunk in response.iter_content(chunk_size=8 * 1024 * 1024):
+                            if not chunk:
+                                continue
+                            model_file.write(chunk)
+                            downloaded_bytes += len(chunk)
+                            if total_bytes:
+                                fraction = min(downloaded_bytes / total_bytes, 1.0)
+                                progress.progress(
+                                    fraction,
+                                    text=f"Downloading trained model... {fraction:.0%}",
+                                )
+
+                    progress.empty()
+
+            if not os.path.isfile(temp_model_file) or os.path.getsize(temp_model_file) == 0:
+                raise RuntimeError("The downloaded personality model is empty.")
+
+            # Rename only after the download completes, so an interrupted
+            # download cannot leave a partial file at the final model path.
+            os.replace(temp_model_file, PERSONALITY_MODEL_FILE)
+
+        except Exception as download_error:
+            if os.path.exists(temp_model_file):
+                try:
+                    os.remove(temp_model_file)
+                except OSError:
+                    pass
+            raise RuntimeError(
+                "Could not download the trained personality model from the "
+                "GitHub Release. Check that the v1.0.0 release is public and "
+                "contains final_personality_genome_model.pkl."
+            ) from download_error
+
     with open(PERSONALITY_MODEL_FILE, "rb") as f:
         return pickle.load(f)
 
