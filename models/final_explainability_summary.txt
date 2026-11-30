@@ -1,0 +1,37 @@
+
+FINAL EXPLAINABILITY SUMMARY
+============================
+
+Total recommendations analysed:
+198
+
+Explainability factors
+----------------------
+
+Content Similarity:
+89
+
+Collaborative Preference:
+40
+
+Personality Preference:
+69
+
+Recommendation scoring architecture
+------------------------------------
+
+Hybrid Score =
+0.5 × Content Score
++
+0.5 × Collaborative Filtering Score
+
+Final Score =
+0.4 × Hybrid Score
++
+0.6 × Personality Score
+
+The explainability layer converts these recommendation
+components into human-readable explanations describing
+the main factors contributing to each recommendation.
+
+No model retraining was performed.

@@ -1,0 +1,56 @@
+A4.4 — Explainability Integration
+=================================
+
+Purpose
+-------
+This stage integrates explanation generation with the final
+personality-aware recommendation ranking.
+
+Input
+-----
+A4.3 final ranking output:
+a4_3_final_ranking_demo.csv
+
+Validated ranking weights
+------------------------
+Hybrid contribution weight       : 0.4
+Personality contribution weight  : 0.6
+
+Explanation signals
+-------------------
+1. Content similarity
+2. Collaborative-filtering preference
+3. Personality-based preference
+4. Final recommendation score
+
+Explanation design
+------------------
+Each recommendation receives an explanation generated directly
+from the model's calculated scores.
+
+The system does not invent user preferences or movie attributes.
+Explanations are grounded in the numerical signals generated
+during recommendation.
+
+Output
+------
+a4_4_explainable_recommendations.csv
+
+Research interpretation
+-----------------------
+The explainability layer improves transparency by showing which
+recommendation signals contributed to the final ranking.
+
+The current prototype demonstrates post-hoc, score-grounded
+explanations. It does not claim causal explanations or inherently
+interpretable model behavior.
+
+Important integration limitation
+--------------------------------
+The A4.3 demonstration combines MovieLens user 1 with an independent
+Personality-2018 profile because the two datasets use different user
+identifiers and do not establish that both records belong to the
+same real person.
+
+Therefore, this output is an integration/prototype demonstration
+rather than a real-person personality-grounded evaluation.

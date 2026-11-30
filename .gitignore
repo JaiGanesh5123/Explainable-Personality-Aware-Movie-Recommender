@@ -1,0 +1,26 @@
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+.DS_Store
+# Large datasets - used for training, not required in GitHub
+dataset/ratings.csv
+dataset/clean_ratings.csv
+dataset/genome-scores.csv
+
+# Large trained models - hosted separately
+models/final_personality_genome_model.pkl
+models/personality_movie_model.pkl
+models/collaborative_svd.pkl
+

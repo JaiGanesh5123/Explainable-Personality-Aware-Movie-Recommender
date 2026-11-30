@@ -1,0 +1,48 @@
+A4.2 WEIGHT VALIDATION SUMMARY
+============================================================
+
+Purpose:
+Validate the relative contribution of the behavioral hybrid signal and personality-aware signal in the final ranking stage.
+
+Dataset:
+Personality-2018 dataset with actual held-out movie ratings.
+
+Methodology note:
+Personality-2018 user IDs are not assumed to be the same users as MovieLens user IDs. Therefore, this experiment is a separate personality-aware ranking validation track rather than a direct cross-dataset identity evaluation.
+
+Evaluation users: 300
+Top-K: 10
+Relevance threshold: 4.0
+
+Tested configurations:
+Hybrid=0.9, Personality=0.1
+Hybrid=0.8, Personality=0.2
+Hybrid=0.7, Personality=0.3
+Hybrid=0.6, Personality=0.4
+Hybrid=0.5, Personality=0.5
+Hybrid=0.4, Personality=0.6
+Hybrid=0.3, Personality=0.7
+Hybrid=0.2, Personality=0.8
+Hybrid=0.1, Personality=0.9
+
+Aggregated Results:
+ alpha_hybrid  beta_personality  mean_precision_at_10  mean_recall_at_10  mean_ndcg_at_10  evaluated_users
+          0.4               0.6              0.334333           0.110553         0.370473              300
+          0.3               0.7              0.331333           0.108074         0.368467              300
+          0.5               0.5              0.327000           0.109163         0.363958              300
+          0.6               0.4              0.321667           0.110058         0.361111              300
+          0.2               0.8              0.318667           0.101176         0.354703              300
+          0.7               0.3              0.312667           0.107475         0.350801              300
+          0.8               0.2              0.297333           0.102690         0.338959              300
+          0.9               0.1              0.292333           0.102000         0.333104              300
+          0.1               0.9              0.297667           0.087917         0.332334              300
+
+Configuration with highest NDCG@10:
+Hybrid weight = 0.4
+Personality weight = 0.6
+NDCG@10 = 0.3705
+Precision@10 = 0.3343
+Recall@10 = 0.1106
+
+Interpretation:
+The selected weight is a validation result for the personality-aware ranking experiment. It should not be described as a universal optimal weight or as evidence that the complete MovieLens and Personality-2018 datasets represent the same users.

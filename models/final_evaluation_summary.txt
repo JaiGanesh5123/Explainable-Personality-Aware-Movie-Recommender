@@ -1,0 +1,37 @@
+
+FINAL EVALUATION SUMMARY
+========================
+
+Collaborative Filtering
+-----------------------
+RMSE: 0.8964
+MAE : 0.6866
+
+Final Personality Model
+-----------------------
+RMSE: 0.9053
+MAE : 0.6909
+
+Hybrid + Personality Ranking
+-----------------------------
+Validation Users: 300
+
+Selected Configuration:
+Hybrid Weight      = 0.4
+Personality Weight = 0.6
+
+Precision@10 = 0.3343
+Recall@10    = 0.1106
+NDCG@10      = 0.3705
+
+Evaluation Method
+-----------------
+The nine Hybrid-Personality weighting configurations were
+evaluated across the validation users. Metrics were aggregated
+by taking the mean across users for each configuration.
+
+The selected configuration is the configuration with the
+highest aggregate NDCG@10.
+
+No model retraining was performed during this evaluation
+consolidation stage.

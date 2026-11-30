@@ -1,0 +1,4 @@
+Evaluation_Track,RMSE,MAE,Precision@10,Recall@10,NDCG@10
+Collaborative Filtering,0.8964,0.6866,,,
+Final Personality Model,0.905284,0.690887,,,
+Hybrid + Personality Ranking,,,0.3343333333333333,0.11055257353561333,0.37047307847624705

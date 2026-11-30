@@ -1,0 +1,12 @@
+FINAL PERSONALITY + GENOME PCA MODEL
+====================================
+
+Training records: 815,840
+Testing records: 181,583
+Training users: 1,456
+Testing users: 364
+Big Five features: 5
+Genome PCA components: 50
+Genome variance retained: 0.723575
+RMSE: 0.905284
+MAE: 0.690887

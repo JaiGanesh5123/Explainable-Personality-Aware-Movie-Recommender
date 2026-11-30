@@ -1,0 +1,37 @@
+
+A3.2 FINAL PERSONALITY-AWARE RANKING DECISION
+
+1. Candidate movies are generated from the behavioral
+   recommendation layer.
+
+2. The behavioral layer combines:
+      - Content-Based Recommendation
+      - Collaborative Filtering
+
+3. Personality is treated as an additional contextual
+   signal rather than replacing behavioral recommendation.
+
+4. Personality preference is predicted using the Big Five
+   personality representation and movie-level genome features.
+
+5. Personality-2018 user IDs are never mapped to MovieLens
+   user IDs.
+
+6. The common movieId is used only as a movie-level bridge.
+
+7. The final ranking combines:
+      Hybrid Recommendation Score
+      +
+      Personality Preference Score
+
+8. The relative weights of the two components should be
+   selected experimentally using offline validation.
+
+9. The final system produces explanations based on:
+      - behavioral preference
+      - movie/content characteristics
+      - personality preference
+
+10. User feedback represents delayed interaction feedback
+    that can update the behavioral component in future
+    recommendation cycles.

@@ -1,0 +1,15 @@
+
+A3 USER / PROFILE ARCHITECTURE DECISION
+
+1. MovieLens user history is treated as the behavioral profile.
+2. Personality-2018 Big Five traits are treated as personality context.
+3. MovieLens user IDs and Personality-2018 hashed user IDs are NOT mapped.
+4. Movie IDs provide the common movie-level bridge between datasets.
+5. MovieLens supports content-based, collaborative, and hybrid recommendation.
+6. Personality-2018 supports personality-aware preference modeling.
+7. The final prototype combines behavioral context and personality context
+   at the ranking stage.
+8. Offline evaluation keeps dataset-specific identities separate.
+9. This avoids falsely claiming cross-dataset user identity.
+10. The architecture supports the delayed-feedback recommendation context:
+    recommendation -> interaction/feedback -> updated behavioral context.
